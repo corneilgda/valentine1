@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<title>For Shadé ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#ff9fc5);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+/* Carte */
+.card{
+    background:white;
+    padding:60px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:40px;
+    font-size:28px;
+}
+
+/* Boutons */
+button{
+    padding:14px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.2s;
+}
+
+#yes{
+    background:#ff4d88;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.1);
+}
+
+#no{
+    background:#ddd;
+    position:absolute;
+}
+
+/* Écran succès */
+#success{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#ff4d88;
+    color:white;
+    font-size:60px;
+    font-weight:bold;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+}
+
+.big-heart{
+    font-size:150px;
+    animation:beat 0.8s infinite;
+}
+
+/* Animation cœur */
+@keyframes beat{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.3)}
+    100%{transform:scale(1)}
+}
+
+/* Pluie de cœurs */
+.heart-rain{
+    position:fixed;
+    top:-20px;
+    font-size:24px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Shadé, will you be my Valentine ? 💕</h1>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+</div>
+
+<div id="success">
+    YAYYYYY 😍💘
+    <div class="big-heart">❤️</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const success = document.getElementById("success");
+
+/* Bouton NON qui fuit */
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+/* Pluie de cœurs */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart-rain");
+    heart.innerText = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    heart.style.fontSize = (15 + Math.random() * 30) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=> heart.remove(), 5000);
+}
+
+/* Quand elle clique OUI */
+yesBtn.addEventListener("click", () => {
+    success.style.display = "flex";
+
+    // pluie continue
+    setInterval(createHeart, 120);
+});
+</script>
+
+</body>
+</html>
